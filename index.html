@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14181e">
+<title>UC Market | BGMI Official Supply Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #0f1319;
+  --panel: #191f29;
+  --panel-light: #222a37;
+  --uc-yellow: #ffb800;
+  --uc-gold: #ff9500;
+  --uc-glow: rgba(255, 184, 0, 0.32);
+  --rarity-blue: #2e86de;
+  --rarity-purple: #8e44ad;
+  --rarity-pink: #e84393;
+  --rarity-red: #d63031;
+  --hud-line: rgba(255, 255, 255, 0.12);
+  --ink: #f4f6f9;
+  --muted: #93a1b5;
+  --green: #00d26a;
+  --red: #ff3b5c;
+  --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 184, 0, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 90% 85%, rgba(214, 48, 49, 0.1) 0%, transparent 45%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 48px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 48px);
+  font-family: 'Chakra Petch', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Telemetry Strip */
+.utility {
+  background: #0a0d12;
+  border-bottom: 1px solid var(--hud-line);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+  padding: 6px 16px;
+  text-transform: uppercase;
+}
+
+.utility-inner, .head-inner {
+  max-width: 960px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ping-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+}
+
+.ping-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.ping-bars i {
+  display: block;
+  width: 2.5px;
+  background: var(--green);
+}
+.ping-bars i:nth-child(1) { height: 4px; }
+.ping-bars i:nth-child(2) { height: 7px; }
+.ping-bars i:nth-child(3) { height: 10px; }
+
+/* Lobby Header */
+header {
+  background: linear-gradient(180deg, #1d2430 0%, #131820 100%);
+  border-bottom: 2px solid var(--uc-yellow);
+  padding: 11px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Eye-Catching Developer Button */
+@keyframes devPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 184, 0, 0.45), inset 0 0 6px rgba(255, 184, 0, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(255, 184, 0, 0.95), inset 0 0 10px rgba(255, 184, 0, 0.35);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes devShineSweep {
+  0% { left: -120%; }
+  45%, 100% { left: 140%; }
+}
+
+.dev-trigger-btn {
+  position: relative;
+  overflow: hidden;
+  height: 30px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #ffd038 0%, #ff9500 100%);
+  border: 1.5px solid #fff;
+  color: #110d02;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  animation: devPulseGlow 2s infinite ease-in-out;
+  transition: filter .2s var(--ease);
+  flex-shrink: 0;
+}
+
+.dev-trigger-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: skewX(-22deg);
+  animation: devShineSweep 3.2s infinite ease-in-out;
+}
+
+.dev-trigger-btn:hover {
+  filter: brightness(1.1);
+}
+
+.dev-trigger-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.logout-btn {
+  border: 1px solid rgba(255, 59, 92, 0.55);
+  background: rgba(255, 59, 92, 0.14);
+  color: #ff758f;
+  padding: 7px 11px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  white-space: nowrap;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  transition: all .2s var(--ease);
+}
+
+.logout-btn:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--uc-yellow);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d1015;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: var(--uc-yellow);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand h1 {
+  font-size: 20px;
+  font-weight: 700;
+  font-style: italic;
+  margin: 0;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(255, 184, 0, 0.25);
+}
+
+/* Simple UC SHOP Pill (No + Box) */
+.uc-wallet-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 184, 0, 0.45);
+  padding: 6px 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--uc-yellow);
+  white-space: nowrap;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+
+.container {
+  width: min(100% - 24px, 700px);
+  margin: 18px auto 44px;
+  flex: 1;
+}
+
+/* Notice Banner */
+.notice {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(255, 184, 0, 0.15) 0%, rgba(25, 31, 41, 0.94) 100%);
+  border: 1px solid rgba(255, 184, 0, 0.35);
+  border-left: 4px solid var(--uc-yellow);
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #e6ecf5;
+  margin-bottom: 18px;
+}
+
+.notice b {
+  font-size: 10px;
+  letter-spacing: 1px;
+  background: var(--uc-yellow);
+  color: #0b0e13;
+  padding: 3px 8px;
+  font-weight: 800;
+  white-space: nowrap;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+
+/* Tactical Panels */
+.card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--hud-line);
+  margin-bottom: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  animation: hudSlide .28s var(--ease) both;
+}
+
+.card::before, .card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+.card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--uc-yellow);
+  border-left: 2px solid var(--uc-yellow);
+}
+.card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--uc-yellow);
+  border-right: 2px solid var(--uc-yellow);
+}
+
+@keyframes hudSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shakeError .35s ease;
+}
+
+.card-head {
+  padding: 13px 18px;
+  background: linear-gradient(90deg, #222a37 0%, #181e27 100%);
+  border-bottom: 1px solid var(--hud-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-head h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 15px;
+  background: var(--uc-yellow);
+  transform: skewX(-18deg);
+}
+
+.tag {
+  font-size: 10px;
+  color: #111;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: var(--uc-yellow);
+  padding: 4px 10px;
+  white-space: nowrap;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.card-body {
+  padding: 20px 18px;
+}
+
+.intro {
+  text-align: center;
+  padding: 2px 0 16px;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+  margin-bottom: 18px;
+}
+
+.intro h2 {
+  font-size: 22px;
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: 0.6px;
+}
+
+.intro p {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Step Bar */
+.steps {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 18px;
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  background: #161b23;
+  border: 1px solid var(--hud-line);
+  padding: 11px 6px;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: all .22s var(--ease);
+}
+
+.step.active {
+  background: linear-gradient(135deg, var(--uc-yellow) 0%, var(--uc-gold) 100%);
+  color: #0d1015;
+  border-color: #fff;
+  font-weight: 800;
+  box-shadow: 0 4px 18px var(--uc-glow);
+}
+
+.step.done {
+  background: rgba(0, 210, 106, 0.16);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Professional UC Crates Grid */
+.packages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.package {
+  position: relative;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  padding: 18px 10px 15px;
+  background: radial-gradient(circle at 50% 28%, rgba(255, 184, 0, 0.08) 0%, transparent 62%),
+              linear-gradient(180deg, #232b3a 0%, #151b24 100%);
+  cursor: pointer;
+  text-align: center;
+  transition: all .22s var(--ease);
+  min-height: 162px;
+  color: inherit;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.package::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--rarity-blue);
+}
+.package:nth-child(2)::after { background: var(--rarity-purple); }
+.package:nth-child(3)::after { background: var(--rarity-purple); }
+.package:nth-child(4)::after { background: var(--rarity-pink); }
+.package:nth-child(5)::after { background: var(--rarity-red); }
+.package:nth-child(6)::after { background: linear-gradient(90deg, #ff3b5c, #ffb800, #ff3b5c); }
+
+.package:hover {
+  border-color: rgba(255, 184, 0, 0.75);
+  transform: translateY(-2px);
+  background: radial-gradient(circle at 50% 28%, rgba(255, 184, 0, 0.16) 0%, transparent 65%),
+              linear-gradient(180deg, #2a3446 0%, #19202b 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.package:active {
+  transform: scale(0.98);
+}
+
+.package.selected {
+  border: 2px solid var(--uc-yellow);
+  background: radial-gradient(circle at 50% 28%, rgba(255, 184, 0, 0.25) 0%, transparent 68%),
+              linear-gradient(180deg, #2c3545 0%, #171d27 100%);
+  box-shadow: 0 0 24px var(--uc-glow), inset 0 0 16px rgba(255, 184, 0, 0.14);
+}
+
+.package .check-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  background: var(--uc-yellow);
+  color: #0d1015;
+  font-size: 12px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.6);
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  transition: all .18s var(--ease);
+}
+
+.package.selected .check-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Custom UC Emblem Image */
+.uc-emblem {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 5px 12px rgba(255, 184, 0, 0.35));
+  transition: transform .22s var(--ease);
+}
+
+.package:hover .uc-emblem,
+.package.selected .uc-emblem {
+  transform: scale(1.06);
+}
+
+.uc-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.package .uc {
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 9px;
+  letter-spacing: 0.4px;
+}
+
+.package .price {
+  width: 86%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--uc-yellow);
+  background: rgba(9, 12, 17, 0.72);
+  border: 1px solid rgba(255, 184, 0, 0.38);
+  padding: 6px 8px;
+  transition: all .2s;
+}
+
+.package.selected .price {
+  background: var(--uc-yellow);
+  color: #0d1015;
+  border-color: var(--uc-yellow);
+}
+
+.package .popular {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(90deg, #ff3b5c, #ff8800);
+  color: #fff;
+  padding: 3px 11px 3px 8px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  z-index: 1;
+}
+
+.package input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Inputs */
+.field {
+  margin-top: 18px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  gap: 8px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #d6dfec;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.label-row label {
+  margin-bottom: 0;
+}
+
+.utr-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: #10141b;
+  border: 1px solid var(--hud-line);
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.utr-counter.complete {
+  background: rgba(0, 210, 106, 0.16);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.required {
+  color: var(--uc-yellow);
+}
+
+input[type=text] {
+  width: 100%;
+  height: 48px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  padding: 0 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+  color: #fff;
+  background: #0d1117;
+  transition: all .2s var(--ease);
+}
+
+input[type=text]::placeholder {
+  font-family: 'Rajdhani', sans-serif;
+  color: #5d6c82;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input[type=text]:focus {
+  border-color: var(--uc-yellow);
+  background: #121720;
+  box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.18);
+}
+
+input[type=text].input-error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(255, 59, 92, 0.22);
+}
+
+input[type=text].input-valid {
+  border-color: var(--green);
+}
+
+.hint {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+/* Alerts */
+.alert-msg {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 11px 13px;
+  margin-top: 13px;
+  line-height: 1.5;
+  display: none;
+  border-left: 3px solid transparent;
+}
+
+.alert-msg.show {
+  display: block;
+  animation: hudSlide .2s var(--ease);
+}
+
+.alert-msg.error {
+  background: rgba(255, 59, 92, 0.14);
+  border-color: var(--red);
+  color: #ff8fa3;
+}
+
+.alert-msg.info {
+  background: rgba(46, 134, 222, 0.16);
+  border-color: var(--rarity-blue);
+  color: #82ccff;
+}
+
+.alert-msg.ok {
+  background: rgba(0, 210, 106, 0.14);
+  border-color: var(--green);
+  color: #6ef7b2;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  border: 0;
+  background: linear-gradient(180deg, #ffd038 0%, #ff9d00 100%);
+  color: #110d02;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 18px;
+  cursor: pointer;
+  margin-top: 18px;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  box-shadow: 0 6px 22px rgba(255, 166, 0, 0.35);
+  transition: all .18s var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(255, 166, 0, 0.48);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn:disabled {
+  opacity: .36;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #283140;
+  color: #d6dfec;
+  box-shadow: none;
+  margin-top: 10px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #333f52;
+  color: #fff;
+  box-shadow: none;
+}
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2.5px solid rgba(17, 13, 2, 0.25);
+  border-top-color: #110d02;
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Payment & Centered QR Scanner */
+.payment-total {
+  background: linear-gradient(90deg, rgba(255, 184, 0, 0.14) 0%, #131820 100%);
+  border: 1px solid rgba(255, 184, 0, 0.4);
+  border-left: 4px solid var(--uc-yellow);
+  padding: 13px 15px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.payment-total strong#chosenPrice {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 21px;
+  color: var(--uc-yellow);
+}
+
+.summary-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #12161f;
+  border: 1px solid var(--hud-line);
+  padding: 18px 14px;
+}
+
+.qr-scanner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.qr-box img {
+  width: min(100%, 220px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.small-note {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* Self-Declaration Box */
+.declaration-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 15px;
+  background: rgba(0, 210, 106, 0.08);
+  border: 1.5px solid rgba(0, 210, 106, 0.35);
+  cursor: pointer;
+  user-select: none;
+  transition: all .2s var(--ease);
+}
+
+.declaration-box:hover {
+  background: rgba(0, 210, 106, 0.13);
+  border-color: var(--green);
+}
+
+.declaration-box.checked {
+  background: rgba(0, 210, 106, 0.18);
+  border-color: var(--green);
+  box-shadow: 0 0 18px rgba(0, 210, 106, 0.18);
+}
+
+.declaration-box input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--green);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.declaration-content strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--green);
+  margin-bottom: 3px;
+}
+
+.declaration-content span {
+  display: block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #d7fbe8;
+}
+
+/* Receipt Box */
+.status-banner {
+  padding: 14px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  border-left: 4px solid transparent;
+}
+
+.status-banner.success {
+  background: rgba(0, 210, 106, 0.13);
+  border-color: var(--green);
+  color: #82f7bc;
+}
+
+.status-banner.warning {
+  background: rgba(255, 184, 0, 0.14);
+  border-color: var(--uc-yellow);
+  color: #ffe082;
+}
+
+.status-banner.error {
+  background: rgba(255, 59, 92, 0.14);
+  border-color: var(--red);
+  color: #ff8fa3;
+}
+
+.receipt-box {
+  margin-top: 15px;
+  background: #11151d;
+  border: 1px solid var(--hud-line);
+  padding: 13px 15px;
+  font-size: 12.5px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+  gap: 10px;
+}
+
+.receipt-row:last-child {
+  border-bottom: 0;
+}
+
+.receipt-row span {
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+}
+
+.receipt-row strong {
+  font-family: 'JetBrains Mono', monospace;
+  color: #fff;
+  text-align: right;
+}
+
+/* Developer Screen Modal */
+.dev-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 14, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.dev-modal-card {
+  width: min(100%, 400px);
+  margin-bottom: 0;
+  background: linear-gradient(180deg, #1e2532 0%, #141922 100%);
+  border: 1px solid rgba(255, 184, 0, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.dev-profile-box {
+  text-align: center;
+  padding: 10px 6px 4px;
+}
+
+.dev-badge-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 184, 0, 0.22), rgba(255, 149, 0, 0.08));
+  border: 1.5px solid var(--uc-yellow);
+  color: var(--uc-yellow);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.dev-name-plate {
+  background: #0e1218;
+  border: 1px solid rgba(255, 184, 0, 0.35);
+  border-left: 4px solid var(--uc-yellow);
+  padding: 14px 16px;
+  margin: 12px 0 6px;
+}
+
+.dev-name-plate small {
+  display: block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.dev-name-plate h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+footer {
+  background: #0b0e13;
+  border-top: 1px solid var(--hud-line);
+  color: var(--muted);
+  text-align: center;
+  padding: 20px 14px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-top: auto;
+}
+
+footer strong {
+  font-family: 'Chakra Petch', sans-serif;
+  color: var(--uc-yellow);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .uc-wallet-pill { font-size: 10px; padding: 5px 9px; }
+  .dev-trigger-btn { height: 27px; padding: 0 9px; font-size: 10px; }
+  .logout-btn { font-size: 10px; padding: 6px 8px; }
+  .brand { gap: 8px; }
+  .brand small { font-size: 8.5px; letter-spacing: 0.8px; }
+  .brand h1 { font-size: 16px; }
+  .brand-mark { width: 38px; height: 38px; }
+  .packages { gap: 10px; }
+  .package { min-height: 148px; padding: 16px 7px 13px; }
+  .uc-emblem { width: 46px; height: 46px; }
+  .package .uc { font-size: 17.5px; }
+  .package .price { font-size: 12.5px; }
+  .container { width: calc(100% - 20px); margin-top: 14px; }
+  .step { font-size: 10px; padding: 9px 4px; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+}
+</style>
+</head>
+<body>
+
+<div class="utility">
+  <div class="utility-inner">
+    <span class="ping-box">
+      <span class="ping-bars"><i></i><i></i><i></i></span>
+      SERVER: INDIA (20MS)
+    </span>
+    <span>BGMI UC SUPPLY DEPOT</span>
+  </div>
+</div>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="https://pankajj.carrd.co/assets/images/image01.jpg?v=bc8f6333" alt="UC Market Logo">
+      </div>
+      <div>
+        <small>BATTLEGROUNDS TOP-UP</small>
+        <h1>UC Market</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <!-- High-Visibility Developer Button -->
+      <button class="dev-trigger-btn" id="openDevBtn" type="button" title="Developer Info" aria-label="Developer Info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span>DEV</span>
+      </button>
+      <div class="uc-wallet-pill">
+        <span>UC SHOP</span>
+      </div>
+      <button class="logout-btn hidden" id="logoutBtn" type="button">EXIT</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="notice">
+    <b>AIR-DROP</b>
+    <span>Select your UC pack and enter your numeric BGMI Character ID carefully. Orders are processed immediately after 12-digit UTR verification.</span>
+  </div>
+
+  <!-- LOGIN CARD -->
+  <section class="card" id="loginCard">
+    <div class="card-head">
+      <h2>Lobby Access Verification</h2>
+      <span class="tag">PASSCODE</span>
+    </div>
+    <div class="card-body">
+      <div class="intro">
+        <h2>Enter Supply Room</h2>
+        <p>Enter the access code issued by the store admin to unlock the BGMI UC top-up terminal.</p>
+      </div>
+      <form id="loginForm" novalidate>
+        <div class="field" style="margin-top:0">
+          <label for="bookingCodeInput">ACCESS / BOOKING CODE <span class="required">*</span></label>
+          <input id="bookingCodeInput" type="text" pattern="[A-Za-z]+" autocomplete="off" spellcheck="false" placeholder="Enter access code (e.g. DJSHOP)" required>
+          <div class="hint">Only English alphabet letters (A–Z) are allowed. Numbers and symbols are blocked.</div>
+        </div>
+        <div id="loginAlert" class="alert-msg" role="status" aria-live="polite"></div>
+        <button class="btn" id="verifyLoginBtn" type="submit">START &amp; ENTER LOBBY →</button>
+      </form>
+      <p class="small-note">Passcodes are verified live against the official store database.</p>
+    </div>
+  </section>
+
+  <!-- MAIN PORTAL WRAPPER -->
+  <div id="portalWrapper" class="hidden">
+    <div class="steps">
+      <div class="step active" id="step1">01 // PACK</div>
+      <div class="step" id="step2">02 // PAY</div>
+      <div class="step" id="step3">03 // RECEIPT</div>
+    </div>
+
+    <!-- STEP 1: SELECT PACKAGE -->
+    <section class="card" id="selectCard">
+      <div class="card-head">
+        <h2>Select UC Supply Pack</h2>
+        <span class="tag">6 TIERS</span>
+      </div>
+      <div class="card-body">
+        <div class="intro">
+          <h2>Choose UC Pack</h2>
+          <p>Select a UC crate below and enter your numeric BGMI Character ID.</p>
+        </div>
+
+        <div class="packages" id="packages">
+          <label class="package">
+            <input type="radio" name="package" value="750|350">
+            <span class="check-badge">✓</span>
+            <div class="uc-emblem"><img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon"></div>
+            <div class="uc">750 UC</div>
+            <div class="price">INR 350</div>
+          </label>
+          <label class="package">
+            <input type="radio" name="package" value="1500|525">
+            <span class="popular">HOT DROP</span>
+            <span class="check-badge">✓</span>
+            <div class="uc-emblem"><img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon"></div>
+            <div class="uc">1,500 UC</div>
+            <div class="price">INR 525</div>
+          </label>
+          <label class="package">
+            <input type="radio" name="package" value="3500|999">
+            <span class="check-badge">✓</span>
+            <div class="uc-emblem"><img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon"></div>
+            <div class="uc">3,500 UC</div>
+            <div class="price">INR 999</div>
+          </label>
+          <label class="package">
+            <input type="radio" name="package" value="6000|2500">
+            <span class="check-badge">✓</span>
+            <div class="uc-emblem"><img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon"></div>
+            <div class="uc">6,000 UC</div>
+            <div class="price">INR 2,500</div>
+          </label>
+          <label class="package">
+            <input type="radio" name="package" value="15000|4500">
+            <span class="check-badge">✓</span>
+            <div class="uc-emblem"><img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon"></div>
+            <div class="uc">15,000 UC</div>
+            <div class="price">INR 4,500</div>
+          </label>
+          <label class="package">
+            <input type="radio" name="package" value="28000|7500">
+            <span class="check-badge">✓</span>
+            <div class="uc-emblem"><img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon"></div>
+            <div class="uc">28,000 UC</div>
+            <div class="price">INR 7,500</div>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="playerId">BGMI PLAYER ID (CHARACTER ID) <span class="required">*</span></label>
+          <input id="playerId" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="15" placeholder="e.g. 5123456789">
+          <div class="hint">Enter numeric Character ID only (5 to 15 digits). Never share your game login password or OTP.</div>
+        </div>
+
+        <div id="step1Alert" class="alert-msg error" role="alert"></div>
+
+        <button class="btn" id="continueBtn" type="button" disabled>PROCEED TO PAYMENT →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: PAYMENT -->
+    <section class="card hidden" id="paymentCard">
+      <div class="card-head">
+        <h2>UPI QR &amp; UTR Checkout</h2>
+        <span class="tag">STAGE 2</span>
+      </div>
+      <div class="card-body">
+        <div class="payment-total">
+          <div>
+            <strong id="chosenPackage" style="font-size:16px;display:block;color:#fff;text-transform:uppercase">Selected Pack</strong>
+            <div class="summary-meta" id="chosenPlayerId">BGMI Player ID: -</div>
+          </div>
+          <strong id="chosenPrice">₹0</strong>
+        </div>
+
+        <div class="qr-box">
+          <p style="font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:var(--uc-yellow);margin:0 0 14px">SCAN OFFICIAL PAYMENT QR</p>
+          <div class="qr-scanner-wrap">
+            <img src="https://pankajj.carrd.co/assets/images/image02.jpg?v=bc8f6333" alt="Official Payment QR Code" loading="eager">
+          </div>
+          <p class="small-note">Scan and pay the exact amount shown above. Never share your UPI PIN or OTP.</p>
+        </div>
+
+        <!-- 12-Digit UTR Number Field -->
+        <div class="field">
+          <div class="label-row">
+            <label for="utrInput">UPI TRANSACTION ID / 12-DIGIT UTR <span class="required">*</span></label>
+            <span class="utr-counter" id="utrCounter">0 / 12</span>
+          </div>
+          <input id="utrInput" type="text" inputmode="numeric" pattern="[0-9]{12}" autocomplete="off" maxlength="12" placeholder="Enter 12-digit UTR / UPI Ref No. (e.g. 412345678901)">
+          <div class="hint">Find the 12-digit UTR / UPI Reference Number in your UPI app's transaction history.</div>
+        </div>
+
+        <!-- Green Self-Declaration Box -->
+        <label class="declaration-box" id="declarationBox" for="paidCheck">
+          <input type="checkbox" id="paidCheck">
+          <div class="declaration-content">
+            <strong>Self-Declaration of Payment</strong>
+            <span>I hereby declare that I have paid the exact order amount via the official QR code above and entered a valid 12-digit UTR reference number.</span>
+          </div>
+        </label>
+
+        <div id="step2Alert" class="alert-msg error" role="alert"></div>
+
+        <button class="btn" id="submitOrder" type="button" disabled>CONFIRM &amp; CLAIM UC ✓</button>
+        <button class="btn btn-secondary" id="backBtn" type="button">← CHANGE PACK OR PLAYER ID</button>
+        <p class="small-note">Please obtain parent or guardian permission before making online payments.</p>
+      </div>
+    </section>
+
+    <!-- STEP 3: STATUS -->
+    <section class="card hidden" id="statusCard">
+      <div class="card-head">
+        <h2>Supply Drop Receipt</h2>
+        <span class="tag">STAGE 3</span>
+      </div>
+      <div class="card-body">
+        <div class="status-banner success" id="statusMessage">Your order request has been submitted successfully.</div>
+
+        <div class="receipt-box" id="receiptBox">
+          <div class="receipt-row"><span>Order Reference</span><strong id="recOrderId">-</strong></div>
+          <div class="receipt-row"><span>BGMI Player ID</span><strong id="recPlayerId">-</strong></div>
+          <div class="receipt-row"><span>UC Supply Pack</span><strong id="recPackage">-</strong></div>
+          <div class="receipt-row"><span>Amount Paid</span><strong id="recAmount">-</strong></div>
+          <div class="receipt-row"><span>12-Digit UTR / Ref No.</span><strong id="recUtr">-</strong></div>
+          <div class="receipt-row"><span>Verification Status</span><strong style="color:var(--uc-yellow)">PENDING VERIFICATION</strong></div>
+        </div>
+
+        <p class="small-note">Save a screenshot of this receipt for your records. UC delivery will be completed once the UTR payment is verified.</p>
+        <button class="btn" id="newOrder" type="button">CREATE ANOTHER ORDER +</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- DEVELOPER SCREEN MODAL -->
+<div class="dev-modal-backdrop hidden" id="devModal" role="dialog" aria-modal="true" aria-labelledby="devModalTitle">
+  <div class="card dev-modal-card">
+    <div class="card-head">
+      <h2 id="devModalTitle">Developer Info</h2>
+      <span class="tag">PORTAL DEV</span>
+    </div>
+    <div class="card-body">
+      <div class="dev-profile-box">
+        <div class="dev-badge-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <div class="dev-name-plate">
+          <small>DEVELOPED &amp; MAINTAINED BY</small>
+          <h3>NAME - Gaurav</h3>
+        </div>
+        <a class="btn" href="https://djgov.onrender.com/" target="_blank" rel="noopener noreferrer">VISIT DEVELOPER WEBSITE →</a>
+        <button class="btn btn-secondary" id="closeDevBtn" type="button">← BACK TO STORE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>UC MARKET • BGMI SUPPLY DEPOT</strong><br>
+  All orders are subject to payment verification and stock availability.<br>
+  Never share your game password, OTP, or UPI PIN with anyone.
+</footer>
+
+<script>
+const LOGIN_CODES_API_URL = "https://docs.google.com/spreadsheets/d/1kLeQRiNJh1mOtOEUwmZpTzst-7o4OTqmITFf5GtEsVg/export?format=csv";
+const SHEETS_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+const $ = id => document.getElementById(id);
+const cards = ["selectCard", "paymentCard", "statusCard"];
+const ENGLISH_WORD_ONLY = /^[A-Za-z]+$/;
+let selected = null;
+
+/* Developer Modal Controls */
+$("openDevBtn").addEventListener("click", () => {
+  $("devModal").classList.remove("hidden");
+});
+
+$("closeDevBtn").addEventListener("click", () => {
+  $("devModal").classList.add("hidden");
+});
+
+$("devModal").addEventListener("click", (e) => {
+  if (e.target === $("devModal")) {
+    $("devModal").classList.add("hidden");
+  }
+});
+
+function setAlert(el, message, type = "info") {
+  if (!message) {
+    el.className = "alert-msg";
+    el.textContent = "";
+    return;
+  }
+  el.className = `alert-msg show ${type}`;
+  el.textContent = message;
+}
+
+function parseLoginCSV(text) {
+  return text
+    .split(/\r?\n/)
+    .filter(line => line.trim())
+    .map(line => line.split(",").map(cell => cell.trim().replace(/^"|"$/g, "")));
+}
+
+function resetPaymentControls(clearUtr = true) {
+  if (clearUtr) {
+    $("utrInput").value = "";
+    $("utrInput").classList.remove("input-error", "input-valid");
+    $("utrCounter").textContent = "0 / 12";
+    $("utrCounter").classList.remove("complete");
+  }
+  $("paidCheck").checked = false;
+  $("declarationBox").classList.remove("checked");
+  $("submitOrder").disabled = true;
+  setAlert($("step2Alert"), "");
+}
+
+function resetOrderFlow() {
+  selected = null;
+  $("playerId").value = "";
+  $("playerId").classList.remove("input-error");
+  setAlert($("step1Alert"), "");
+  $("continueBtn").disabled = true;
+  resetPaymentControls(true);
+
+  document.querySelectorAll('input[name="package"]').forEach(r => { r.checked = false; });
+  document.querySelectorAll(".package").forEach(p => p.classList.remove("selected"));
+  showStep("selectCard", false);
+}
+
+function unlockPortal(code) {
+  sessionStorage.setItem("bgmi_uc_verified_code", code);
+  $("loginCard").classList.add("hidden");
+  $("portalWrapper").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+}
+
+function lockPortal() {
+  sessionStorage.removeItem("bgmi_uc_verified_code");
+  resetOrderFlow();
+  $("portalWrapper").classList.add("hidden");
+  $("loginCard").classList.remove("hidden");
+  $("logoutBtn").classList.add("hidden");
+  $("bookingCodeInput").value = "";
+  $("bookingCodeInput").classList.remove("input-error");
+  setAlert($("loginAlert"), "");
+}
+
+function showStep(which, scroll = true) {
+  const activeIdx = cards.indexOf(which);
+  cards.forEach(id => $(id).classList.toggle("hidden", id !== which));
+
+  ["step1", "step2", "step3"].forEach((id, i) => {
+    const stepEl = $(id);
+    stepEl.classList.toggle("active", i === activeIdx);
+    stepEl.classList.toggle("done", i < activeIdx);
+  });
+
+  if (scroll) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* Block numbers and non-English characters in Access Code input */
+$("bookingCodeInput").addEventListener("input", (e) => {
+  const raw = e.target.value;
+  const cleaned = raw.replace(/[^A-Za-z]/g, "");
+  if (raw !== cleaned) {
+    e.target.value = cleaned;
+    $("bookingCodeInput").classList.add("input-error");
+    setAlert($("loginAlert"), "Numbers and symbols are not allowed. Enter only English letters (A–Z).", "error");
+  } else {
+    $("bookingCodeInput").classList.remove("input-error");
+    setAlert($("loginAlert"), "");
+  }
+});
+
+/* Login Form Submission */
+$("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const enteredCode = $("bookingCodeInput").value.trim();
+
+  if (!enteredCode) {
+    $("bookingCodeInput").classList.add("input-error");
+    setAlert($("loginAlert"), "Please enter your access code first.", "error");
+    $("bookingCodeInput").focus();
+    return;
+  }
+
+  if (!ENGLISH_WORD_ONLY.test(enteredCode)) {
+    $("bookingCodeInput").classList.add("input-error");
+    setAlert($("loginAlert"), "Only English alphabet words (A–Z) are accepted.", "error");
+    $("bookingCodeInput").focus();
+    return;
+  }
+
+  const btn = $("verifyLoginBtn");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> VERIFYING CODE...';
+  setAlert($("loginAlert"), "Verifying access code...", "info");
+
+  try {
+    const response = await fetch(LOGIN_CODES_API_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error("Sheet request failed");
+
+    const rows = parseLoginCSV(await response.text());
+    const validCodes = new Set();
+
+    for (let i = 0; i < rows.length; i++) {
+      for (let j = 0; j < rows[i].length; j++) {
+        const rawCell = (rows[i][j] || "").trim();
+        const cellVal = rawCell.toLowerCase();
+        if (
+          rawCell &&
+          ENGLISH_WORD_ONLY.test(rawCell) &&
+          cellVal !== "code" &&
+          cellVal !== "access code" &&
+          cellVal !== "booking code"
+        ) {
+          validCodes.add(cellVal);
+        }
+      }
+    }
+
+    if (validCodes.has(enteredCode.toLowerCase())) {
+      $("bookingCodeInput").classList.remove("input-error");
+      setAlert($("loginAlert"), "Access code verified! Entering lobby...", "ok");
+      setTimeout(() => unlockPortal(enteredCode), 250);
+    } else {
+      $("bookingCodeInput").classList.add("input-error");
+      setAlert($("loginAlert"), "Invalid access code. Please check with the store admin and try again.", "error");
+      $("loginCard").classList.remove("shake");
+      void $("loginCard").offsetWidth;
+      $("loginCard").classList.add("shake");
+    }
+  } catch (error) {
+    setAlert($("loginAlert"), "Unable to connect to verification server. Please check your internet connection and try again.", "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "START & ENTER LOBBY →";
+  }
+});
+
+$("logoutBtn").addEventListener("click", lockPortal);
+
+const rememberedCode = sessionStorage.getItem("bgmi_uc_verified_code");
+if (rememberedCode && ENGLISH_WORD_ONLY.test(rememberedCode)) {
+  unlockPortal(rememberedCode);
+} else {
+  sessionStorage.removeItem("bgmi_uc_verified_code");
+}
+
+/* Step 1: Package Selection & Player ID Validation */
+function updateContinueButtonState() {
+  const pid = $("playerId").value.trim();
+  $("continueBtn").disabled = !(selected && pid.length >= 5);
+}
+
+document.querySelectorAll('input[name="package"]').forEach(radio => {
+  radio.addEventListener("change", () => {
+    selected = radio.value.split("|");
+    document.querySelectorAll(".package").forEach(p => {
+      p.classList.toggle("selected", p.querySelector("input").checked);
+    });
+    resetPaymentControls(false);
+    setAlert($("step1Alert"), "");
+    updateContinueButtonState();
+  });
+});
+
+$("playerId").addEventListener("input", (e) => {
+  const cleaned = e.target.value.replace(/\D/g, "");
+  if (e.target.value !== cleaned) {
+    e.target.value = cleaned;
+  }
+  $("playerId").classList.remove("input-error");
+  setAlert($("step1Alert"), "");
+  updateContinueButtonState();
+});
+
+$("continueBtn").addEventListener("click", () => {
+  const pid = $("playerId").value.trim();
+
+  if (!selected) {
+    setAlert($("step1Alert"), "Please select a UC pack above.", "error");
+    return;
+  }
+
+  if (!/^[0-9]{5,15}$/.test(pid)) {
+    $("playerId").classList.add("input-error");
+    setAlert($("step1Alert"), "Please enter a valid numeric BGMI Player ID (5 to 15 digits).", "error");
+    $("playerId").focus();
+    return;
+  }
+
+  $("chosenPackage").textContent = Number(selected[0]).toLocaleString("en-IN") + " UC Pack";
+  $("chosenPlayerId").textContent = "BGMI Player ID: " + pid;
+  $("chosenPrice").textContent = "₹" + Number(selected[1]).toLocaleString("en-IN");
+
+  resetPaymentControls(false);
+  updateSubmitButtonState();
+  showStep("paymentCard");
+});
+
+/* Step 2: 12-Digit UTR Input & Self-Declaration Validation */
+function updateSubmitButtonState() {
+  const utr = $("utrInput").value.trim();
+  const isUtrValid = /^[0-9]{12}$/.test(utr);
+  const isDeclared = $("paidCheck").checked;
+  $("submitOrder").disabled = !(isUtrValid && isDeclared);
+}
+
+$("utrInput").addEventListener("input", (e) => {
+  const cleaned = e.target.value.replace(/\D/g, "").slice(0, 12);
+  if (e.target.value !== cleaned) {
+    e.target.value = cleaned;
+  }
+
+  const len = cleaned.length;
+  const counter = $("utrCounter");
+  counter.textContent = len === 12 ? "12 / 12 ✓" : `${len} / 12`;
+  counter.classList.toggle("complete", len === 12);
+
+  $("utrInput").classList.remove("input-error");
+  $("utrInput").classList.toggle("input-valid", len === 12);
+  setAlert($("step2Alert"), "");
+  updateSubmitButtonState();
+});
+
+$("paidCheck").addEventListener("change", () => {
+  $("declarationBox").classList.toggle("checked", $("paidCheck").checked);
+  setAlert($("step2Alert"), "");
+  updateSubmitButtonState();
+});
+
+$("backBtn").addEventListener("click", () => {
+  resetPaymentControls(false);
+  showStep("selectCard");
+});
+
+/* Submit Order Request */
+$("submitOrder").addEventListener("click", async () => {
+  const pid = $("playerId").value.trim();
+  const utr = $("utrInput").value.trim();
+
+  if (!/^[0-9]{12}$/.test(utr)) {
+    $("utrInput").classList.add("input-error");
+    setAlert($("step2Alert"), "Please enter a valid 12-digit UTR / UPI Reference Number.", "error");
+    $("utrInput").focus();
+    return;
+  }
+
+  if (!selected || !$("paidCheck").checked) return;
+
+  const orderId = "UC-" + Date.now().toString().slice(-6);
+  const formattedUC = Number(selected[0]).toLocaleString("en-IN") + " UC";
+  const formattedAmount = "₹" + Number(selected[1]).toLocaleString("en-IN");
+
+  const order = {
+    orderId: orderId,
+    accessCode: sessionStorage.getItem("bgmi_uc_verified_code") || "UNKNOWN",
+    playerId: pid,
+    package: selected[0] + " UC",
+    amount: selected[1],
+    utrNumber: utr,
+    paymentDeclaration: "Customer self-declared paid with 12-digit UTR",
+    status: "PENDING VERIFICATION",
+    createdAt: new Date().toISOString()
+  };
+
+  const btn = $("submitOrder");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> SUBMITTING ORDER...';
+
+  const statusBox = $("statusMessage");
+
+  if (typeof SHEETS_WEB_APP_URL === "string" && SHEETS_WEB_APP_URL.startsWith("https://script.google.com/")) {
+    try {
+      await fetch(SHEETS_WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(order)
+      });
+      statusBox.className = "status-banner success";
+      statusBox.textContent = "Your order request has been submitted! Your UC will be credited to your BGMI account within 10 minutes after UTR verification.";
+    } catch (e) {
+      statusBox.className = "status-banner error";
+      statusBox.textContent = "Network error: Unable to sync automatically. Please share a screenshot of the receipt below with the store admin.";
+    }
+  } else {
+    statusBox.className = "status-banner success";
+    statusBox.textContent = "Your order has been placed successfully! Your UC will be delivered to your BGMI account within 10 minutes upon UTR verification. Thank you for choosing Official UC Market!";
+  }
+
+  $("recOrderId").textContent = orderId;
+  $("recPlayerId").textContent = pid;
+  $("recPackage").textContent = formattedUC;
+  $("recAmount").textContent = formattedAmount;
+  $("recUtr").textContent = utr;
+
+  btn.textContent = "CONFIRM & CLAIM UC ✓";
+  showStep("statusCard");
+});
+
+$("newOrder").addEventListener("click", resetOrderFlow);
+</script>
+</body>
+</html>
